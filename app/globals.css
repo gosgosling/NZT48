@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 98%;
+    --foreground: 222 24% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 24% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 24% 14%;
+    --primary: 158 64% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 94%;
+    --secondary-foreground: 222 24% 18%;
+    --muted: 220 16% 95%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 220 16% 94%;
+    --accent-foreground: 222 24% 18%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 90%;
+    --input: 220 14% 88%;
+    --ring: 158 64% 42%;
+    --radius: 0.75rem;
+
+    --zone-green: 158 64% 42%;
+    --zone-yellow: 38 92% 50%;
+    --zone-red: 0 72% 51%;
+    --zone-red-soft: 0 84% 96%;
+    --zone-red-border: 0 72% 78%;
+  }
+
+  .dark {
+    --background: 222 18% 9%;
+    --foreground: 220 14% 92%;
+    --card: 222 16% 12%;
+    --card-foreground: 220 14% 92%;
+    --popover: 222 18% 11%;
+    --popover-foreground: 220 14% 92%;
+    --primary: 158 60% 50%;
+    --primary-foreground: 222 30% 8%;
+    --secondary: 222 14% 17%;
+    --secondary-foreground: 220 14% 92%;
+    --muted: 222 14% 15%;
+    --muted-foreground: 220 10% 64%;
+    --accent: 222 14% 18%;
+    --accent-foreground: 220 14% 92%;
+    --destructive: 0 64% 56%;
+    --destructive-foreground: 220 14% 95%;
+    --border: 222 14% 20%;
+    --input: 222 14% 22%;
+    --ring: 158 60% 50%;
+
+    --zone-green: 158 60% 50%;
+    --zone-yellow: 45 88% 60%;
+    --zone-red: 0 70% 60%;
+    --zone-red-soft: 0 50% 15%;
+    --zone-red-border: 0 60% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
